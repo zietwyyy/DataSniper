@@ -1,0 +1,18 @@
+# Dữ liệu cá nhân & output (không đẩy lên GitHub)
+output/
+*.log
+*.xlsx
+*.csv
+
+# Môi trường ảo Python & profile trình duyệt
+app/venv/
+app/browser_profile/
+app/__pycache__/
+app/.deps_ready
+app/keywords.txt
+
+# File nén / hệ thống Windows
+desktop.ini
+*.zip
+__pycache__/
+*.pyc
