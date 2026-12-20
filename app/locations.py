@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
-NO_LOCATION_LABEL = "— Không ghép (dùng nguyên từ khóa) —"
+NO_LOCATION_LABEL = "Chọn Tỉnh / Thành phố..."
 ALL_PROVINCE_LABEL = "Cả tỉnh / thành phố"
 
 # Các thành phố / tỉnh có nhu cầu sale cao được đặt lên đầu danh sách

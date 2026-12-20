@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repo": "zietwyyy/DataSniper",
   "branch": "main",
-  "changelog": "Đưa nút Cập nhật lên góc trên phải (luôn hiển thị rõ) và cho phép cuộn cột trái mượt trên màn hình laptop."
+  "changelog": "Chỉnh nhãn mặc định khung Khu vực thành 'Chọn Tỉnh / Thành phố...' cho thân thiện và dễ hiểu hơn."
 }
