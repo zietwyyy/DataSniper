@@ -265,10 +265,11 @@ class DataSniperGUI(ctk.CTk):
         ).pack(side="right", pady=(4, 0))
         ctk.CTkLabel(
             brand_frame,
-            text="Cào Sale Leads sạch → Excel tự động",
-            font=ctk.CTkFont(size=11),
-            text_color=TEXT_MUTED,
-        ).pack(anchor="w")
+            text="Hôm nay không chốt được deal\nthì mai chốt… khách khác!",
+            font=ctk.CTkFont(size=11, slant="italic"),
+            text_color="#93C5FD",
+            justify="left",
+        ).pack(anchor="w", pady=(2, 0))
 
         self._divider(sidebar)
 
