@@ -232,9 +232,15 @@ class DataSniperGUI(ctk.CTk):
         self._build_main_area()
 
     def _build_sidebar(self) -> None:
-        sidebar = ctk.CTkFrame(self, width=300, corner_radius=0, fg_color=BG_SIDEBAR)
+        sidebar = ctk.CTkScrollableFrame(
+            self,
+            width=285,
+            corner_radius=0,
+            fg_color=BG_SIDEBAR,
+            scrollbar_button_color="#334155",
+            scrollbar_button_hover_color="#475569",
+        )
         sidebar.grid(row=0, column=0, sticky="nsew")
-        sidebar.grid_propagate(False)
 
         # Logo & Brand (gọn gàng để vừa khít mọi màn hình laptop)
         brand_frame = ctk.CTkFrame(sidebar, fg_color="transparent")
@@ -440,9 +446,9 @@ class DataSniperGUI(ctk.CTk):
             progress_color=PRIMARY,
         ).pack(anchor="w", padx=12, pady=(0, 9))
 
-        # Nút thao tác nhanh ở đáy sidebar (hiển thị trọn vẹn cả 3 nút)
+        # Nút thao tác nhanh ở đáy sidebar (nằm trong ScrollableFrame nên không bao giờ bị cắt mất)
         bottom = ctk.CTkFrame(sidebar, fg_color="transparent")
-        bottom.pack(side="bottom", fill="x", padx=16, pady=(6, 12))
+        bottom.pack(fill="x", padx=16, pady=(12, 14))
 
         ctk.CTkButton(
             bottom,
@@ -515,6 +521,22 @@ class DataSniperGUI(ctk.CTk):
             text_color=TEXT_MAIN,
         ).grid(row=0, column=0, sticky="w")
 
+        self.update_top_btn = ctk.CTkButton(
+            header,
+            text="🔄 Cập nhật",
+            width=102,
+            height=28,
+            corner_radius=99,
+            fg_color=BG_CARD,
+            hover_color="#334155",
+            border_width=1,
+            border_color=BORDER_COLOR,
+            font=ctk.CTkFont(size=11, weight="bold"),
+            text_color="#93C5FD",
+            command=lambda: self._start_update_check(manual=True),
+        )
+        self.update_top_btn.grid(row=0, column=1, sticky="e", padx=(0, 8))
+
         self.status_badge = ctk.CTkLabel(
             header,
             text="  ● Sẵn sàng  ",
@@ -524,7 +546,7 @@ class DataSniperGUI(ctk.CTk):
             corner_radius=99,
             height=30,
         )
-        self.status_badge.grid(row=0, column=1, sticky="e")
+        self.status_badge.grid(row=0, column=2, sticky="e")
 
         # 2. KPI Cards
         kpi_row = ctk.CTkFrame(main, fg_color="transparent")
@@ -1015,6 +1037,7 @@ class DataSniperGUI(ctk.CTk):
     def _start_update_check(self, manual: bool = False) -> None:
         if manual:
             self.update_btn.configure(text="Đang kiểm tra...", state="disabled")
+            self.update_top_btn.configure(text="Đang kiểm tra...", state="disabled")
 
         def _worker() -> None:
             info = check_for_update()
@@ -1024,6 +1047,7 @@ class DataSniperGUI(ctk.CTk):
 
     def _handle_update_check_result(self, manual: bool, info: dict) -> None:
         self.update_btn.configure(text="🔄 Kiểm tra cập nhật", state="normal")
+        self.update_top_btn.configure(text="🔄 Cập nhật", state="normal")
         if not info.get("ok"):
             if manual:
                 messagebox.showinfo(
@@ -1379,6 +1403,7 @@ class DataSniperGUI(ctk.CTk):
                 elif kind == "update_done":
                     ok, payload = item[1], item[2]
                     self.update_btn.configure(text="🔄 Kiểm tra cập nhật", state="normal")
+                    self.update_top_btn.configure(text="🔄 Cập nhật", state="normal")
                     if ok:
                         new_v = payload.get("new_version", "")
                         cnt = len(payload.get("updated_files", []))

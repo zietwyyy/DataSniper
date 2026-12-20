@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "zietwyyy/DataSniper",
   "branch": "main",
-  "changelog": "Bản phát hành đầu tiên: Google Maps & Facebook scraper, Mini CRM, lọc đúng quận/phường, nạp file cũ chống trùng, Auto-Update qua GitHub."
+  "changelog": "Đưa nút Cập nhật lên góc trên phải (luôn hiển thị rõ) và cho phép cuộn cột trái mượt trên màn hình laptop."
 }
