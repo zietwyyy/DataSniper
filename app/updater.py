@@ -28,7 +28,7 @@ DEFAULT_REPO = "zietwyyy/DataSniper"
 DEFAULT_BRANCH = "main"
 
 # Chỉ cho phép ghi đè đúng các file code/cấu hình ứng dụng này
-_ALLOWED_APP_SUFFIXES = (".py", ".bat", ".ico")
+_ALLOWED_APP_SUFFIXES = (".py", ".bat", ".ico", ".ps1")
 _ALLOWED_APP_FILENAMES = {"requirements.txt", "version.json"}
 # Các file dữ liệu cá nhân luôn được bảo vệ tuyệt đối
 _PROTECTED_FILENAMES = {"keywords.txt", ".deps_ready", "imported_blacklist.csv"}

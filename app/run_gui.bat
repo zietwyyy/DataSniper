@@ -77,6 +77,14 @@ if errorlevel 1 (
 )
 
 echo OK>"%cd%\.deps_ready"
+
+REM Tu dong an thu muc app/, gan icon thu muc STRONG DATA & tao shortcut ngoai Desktop
+for %%I in ("%cd%\..") do set "ROOT_DIR=%%~fI"
+if exist "%ROOT_DIR%\DataSniper.exe" (
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%cd%\setup_desktop.ps1" -RootDir "%ROOT_DIR%" >nul 2>&1
+    echo [4/4] Da gan icon thu muc & tao bieu tuong DataSniper ngoai Desktop!
+)
+
 echo.
 echo [HOAN TAT] Dang mo giao dien DataSniper...
 if exist "%VENV_PYW%" (
