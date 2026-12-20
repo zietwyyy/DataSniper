@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "repo": "zietwyyy/DataSniper",
   "branch": "main",
-  "changelog": "Chỉnh nhãn mặc định khung Khu vực thành 'Chọn Tỉnh / Thành phố...' cho thân thiện và dễ hiểu hơn."
+  "changelog": "Gỡ nút Copy SĐT dư thừa để giao diện gọn gàng hơn."
 }

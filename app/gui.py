@@ -708,7 +708,7 @@ class DataSniperGUI(ctk.CTk):
             action_bar,
             text="■  Dừng lại",
             height=42,
-            width=116,
+            width=120,
             corner_radius=10,
             fg_color=DANGER,
             hover_color=DANGER_HOVER,
@@ -717,22 +717,6 @@ class DataSniperGUI(ctk.CTk):
             command=self._stop_scraping,
         )
         self.stop_btn.pack(side="left", padx=(0, 10))
-
-        self.copy_phones_btn = ctk.CTkButton(
-            action_bar,
-            text="📋 Copy SĐT",
-            height=42,
-            width=128,
-            corner_radius=10,
-            fg_color=BG_CARD,
-            hover_color="#334155",
-            border_width=1,
-            border_color=BORDER_COLOR,
-            font=ctk.CTkFont(size=13, weight="bold"),
-            text_color=TEXT_MAIN,
-            command=self._copy_all_phones,
-        )
-        self.copy_phones_btn.pack(side="left", padx=(0, 10))
 
         self.captcha_btn = ctk.CTkButton(
             action_bar,
@@ -1122,29 +1106,6 @@ class DataSniperGUI(ctk.CTk):
         if not prov or prov == NO_LOCATION_LABEL:
             return None, [], []
         return prov, get_districts_for_province(prov), list(self.selected_districts)
-
-    def _copy_all_phones(self) -> None:
-        skip_set = self.active_skip_phones if self.skip_existing_var.get() else None
-        clean_leads, _ = clean_and_dedupe_leads(self.raw_leads, skip_phones=skip_set)
-        f_prov, f_dists, f_strict = self._get_active_province_filter()
-        if f_prov:
-            from utils import address_matches_province
-
-            clean_leads = [
-                r for r in clean_leads
-                if address_matches_province(r.get("Địa chỉ", ""), f_prov, f_dists, strict_districts=f_strict)
-            ]
-        phones = [r["SĐT"] for r in clean_leads if r.get("SĐT")]
-        if not phones:
-            messagebox.showinfo("Chưa có SĐT", "Hiện chưa có SĐT mới nào trên bảng để copy.")
-            return
-        self.clipboard_clear()
-        self.clipboard_append("\n".join(phones))
-        self.update()
-        orig_text = self.copy_phones_btn.cget("text")
-        self.copy_phones_btn.configure(text=f"✓ Đã copy {len(phones)}", fg_color=SUCCESS)
-        self._append_log(f"Đã copy {len(phones)} SĐT vào bộ nhớ tạm (Clipboard).", "success")
-        self.after(1800, lambda: self.copy_phones_btn.configure(text=orig_text, fg_color=BG_CARD))
 
     def _refresh_kpis_and_table(self) -> None:
         skip_set = self.active_skip_phones if self.skip_existing_var.get() else None
