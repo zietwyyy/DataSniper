@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "repo": "zietwyyy/DataSniper",
   "branch": "main",
-  "changelog": "Khôi phục dòng mô tả gọn gàng, sạch đẹp dưới logo DataSniper."
+  "changelog": "Thêm slogan chào mừng nổi nhẹ 'Chúc ông chủ thắng lớn!' (~1.8s) khi mở app."
 }

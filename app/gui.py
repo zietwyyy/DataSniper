@@ -219,7 +219,8 @@ class DataSniperGUI(ctk.CTk):
         self._update_query_preview()
 
         self.after(120, self._poll_ui_queue)
-        self.after(1800, lambda: self._start_update_check(manual=False))
+        self.after(180, self._show_welcome_toast)
+        self.after(2200, lambda: self._start_update_check(manual=False))
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ------------------------- GIAO DIỆN -------------------------
@@ -1449,6 +1450,36 @@ class DataSniperGUI(ctk.CTk):
             self._refresh_kpis_and_table()
 
         self.after(120, self._poll_ui_queue)
+
+    def _show_welcome_toast(self) -> None:
+        """Hiện banner slogan chào mừng nổi nhẹ ~1.8s rồi tự biến mất khi mở app."""
+        toast = ctk.CTkFrame(
+            self,
+            fg_color="#0F172A",
+            border_width=2,
+            border_color="#F59E0B",
+            corner_radius=18,
+        )
+        lbl = ctk.CTkLabel(
+            toast,
+            text="  🎯  Chúc ông chủ thắng lớn!  ",
+            font=ctk.CTkFont(size=18, weight="bold"),
+            text_color="#FCD34D",
+        )
+        lbl.pack(padx=24, pady=14)
+        toast.place(relx=0.5, rely=0.14, anchor="center")
+        toast.lift()
+
+        def _dismiss(_event=None) -> None:
+            try:
+                if toast.winfo_exists():
+                    toast.destroy()
+            except Exception:
+                pass
+
+        toast.bind("<Button-1>", _dismiss)
+        lbl.bind("<Button-1>", _dismiss)
+        self.after(1800, _dismiss)
 
     def _on_close(self) -> None:
         if self.is_running:
